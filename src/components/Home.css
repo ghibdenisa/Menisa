@@ -1,0 +1,134 @@
+.menisa {
+  --purple-light: #74448b;
+  --purple-dark: #4b0d68;
+
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px;
+  color: #222;
+  font-family: system-ui, sans-serif;
+}
+
+/* partea de meniu pentru gps, cele doua boxuri si text */
+.menisa-fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+}
+
+.menisa-fields label {
+  display: grid;
+  gap: 4px; /* distanta dintre text si meniu */
+  width: min(230px, 100%); /*latimea meniurilor */
+  color: var(--purple-dark);
+  font-size: 0.9rem;
+}
+
+.menisa-fields select {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px; /* inaltime meniuri */
+  padding: 6px 8px;
+  border: 1px solid #b9b0bd;
+  border-radius: 4px;
+  background: white;
+  color: #222;
+  font: 1rem system-ui, sans-serif;
+}
+
+.menisa-fields select:focus-visible,
+.menisa-map:focus-visible {
+  outline: 2px solid var(--purple-light);
+  outline-offset: 2px;
+}
+
+.menisa-status,
+.menisa-hint {
+  margin: 8px 0 0;
+  color: #555;
+  font-size: 0.875rem;
+}
+
+.menisa-status:empty {
+  margin: 0;
+}
+
+.menisa-hint {
+  display: none;
+}
+
+.menisa-map {
+  min-width: 0;
+  margin-top: 12px;
+  overflow-x: auto;
+}
+
+.menisa-map > .mall-map {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.menisa-route-line {
+  stroke: var(--purple-light);
+}
+
+.menisa-route-end {
+  fill: var(--purple-light);
+}
+
+.menisa-route-start {
+  fill: var(--purple-dark);
+}
+
+.menisa-route-line,
+.menisa-route-end,
+.menisa-route-start {
+  filter: drop-shadow(0 0 6px #d7a62e);
+}
+
+/* configurare pentru telefon */
+@media (max-width: 700px) {
+  .menisa-fields {
+    flex-direction: column;
+  }
+
+  .menisa-map > .mall-map {
+    min-width: 980px;
+  }
+
+  .menisa-hint {
+    display: block;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 600px) {
+  .menisa {
+    display: grid;
+    grid-template-columns: minmax(140px, 210px) minmax(0, 1fr);
+    align-items: start;
+    gap: 12px;
+    padding: 8px;
+  }
+
+  .menisa-fields {
+    flex-direction: column;
+  }
+
+  .menisa-hint {
+    display: none;
+  }
+
+  .menisa-map {
+    margin-top: 0;
+  }
+
+  .menisa-map > .mall-map {
+    width: auto;
+    min-width: 0;
+    max-width: 100%;
+    max-height: calc(100vh - 32px);
+    max-height: calc(100svh - 32px);
+  }
+}
