@@ -1,11 +1,7 @@
 .menisa {
-  --purple-light: #74448b;
-  --purple-dark: #4b0d68;
-
   box-sizing: border-box;
   width: 100%;
   padding: 12px;
-  color: #222;
   font-family: system-ui, sans-serif;
 }
 
@@ -20,7 +16,7 @@
   display: grid;
   gap: 4px; /* distanta dintre text si meniu */
   width: min(230px, 100%); /*latimea meniurilor */
-  color: var(--purple-dark);
+  color: var(--eggplant);
   font-size: 0.9rem;
 }
 
@@ -30,23 +26,23 @@
   min-width: 0;
   min-height: 44px; /* inaltime meniuri */
   padding: 6px 8px;
-  border: 1px solid #b9b0bd;
+  border: 1px solid var(--royal-blue);
   border-radius: 4px;
-  background: white;
-  color: #222;
+  background: #fbfeff;
+  color: inherit;
   font: 1rem system-ui, sans-serif;
 }
 
 .menisa-fields select:focus-visible,
 .menisa-map:focus-visible {
-  outline: 2px solid var(--purple-light);
+  outline: 2px solid var(--royal-blue);
   outline-offset: 2px;
 }
 
 .menisa-status,
 .menisa-hint {
   margin: 8px 0 0;
-  color: #555;
+  color: #53677d;
   font-size: 0.875rem;
 }
 
@@ -76,21 +72,15 @@
 }
 
 .menisa-route-line {
-  stroke: var(--purple-light);
+  stroke: var(--royal-blue);
 }
 
 .menisa-route-end {
-  fill: var(--purple-light);
+  fill: var(--eggplant);
 }
 
 .menisa-route-start {
-  fill: var(--purple-dark);
-}
-
-.menisa-route-line,
-.menisa-route-end,
-.menisa-route-start {
-  filter: drop-shadow(0 0 6px #d7a62e);
+  fill: var(--royal-blue);
 }
 
 /* configurare pentru telefon */

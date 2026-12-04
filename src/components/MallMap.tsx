@@ -1,10 +1,16 @@
-import type { SVGProps } from 'react'
+import type { KeyboardEvent, MouseEvent, SVGProps } from 'react'
 
 type MallMapProps = SVGProps<SVGSVGElement> & {
-  onStoreClick?: (store: string) => void
+  onStoreClick?: (storeId: string) => void
+  onStoreHover?: (storeId: string | null) => void
 }
 
-const MallMap = ({ children, onStoreClick, ...props }: MallMapProps) => {
+function findStoreGroup(target: EventTarget | null): SVGElement | null {
+  if (!(target instanceof Element)) return null
+  return target.closest('g[id^="store_"]') as SVGElement | null
+}
+
+const MallMap = ({ children, onStoreClick, onStoreHover, ...props }: MallMapProps) => {
     return (
     <svg
       width={1723}
@@ -15,18 +21,29 @@ const MallMap = ({ children, onStoreClick, ...props }: MallMapProps) => {
       xmlns="http://www.w3.org/2000/svg"
       xmlnsXlink="http://www.w3.org/1999/xlink"
       {...props}
+      onClick={(event: MouseEvent<SVGSVGElement>) => {
+        const group = findStoreGroup(event.target)
+        if (group) onStoreClick?.(group.id)
+      }}
+      onMouseOver={(event: MouseEvent<SVGSVGElement>) => {
+        const group = findStoreGroup(event.target)
+        if (group) onStoreHover?.(group.id)
+      }}
+      onMouseOut={(event: MouseEvent<SVGSVGElement>) => {
+        const from = findStoreGroup(event.target)
+        const to = findStoreGroup(event.relatedTarget)
+        if (from && from.id !== to?.id) onStoreHover?.(null)
+      }}
+      onKeyDown={(event: KeyboardEvent<SVGSVGElement>) => {
+        if (event.key !== 'Enter' && event.key !== ' ') return
+        const group = findStoreGroup(event.target)
+        if (group) {
+          event.preventDefault()
+          onStoreClick?.(group.id)
+        }
+      }}
     >
-      {onStoreClick && (
-        <style>{'.mall-map g[id^="store_"] { cursor: pointer; }'}</style>
-      )}
-      <g
-        id="mall_map"
-        onClick={onStoreClick && (event => {
-          if (!(event.target instanceof Element)) return
-          const store = event.target.closest('g[id^="store_"]')
-          if (store) onStoreClick(store.id)
-        })}
-      >
+      <g id="mall_map">
         <g id="mall-floor-plan">
           <rect width={1723} height={1024} fill="white" />
         </g>
@@ -48,7 +65,7 @@ const MallMap = ({ children, onStoreClick, ...props }: MallMapProps) => {
             stroke="black"
           />
         </g>
-        <g id="store_jysk">
+        <g id="store_jysk" tabIndex={0} role="button" aria-label="Open store hours and details">
           <path
             id="Vector 40"
             d="M30 380.5L59 474.5L158 401L85.5 366L56.5 356L40 377L30 380.5Z"
@@ -56,7 +73,7 @@ const MallMap = ({ children, onStoreClick, ...props }: MallMapProps) => {
             stroke="black"
           />
         </g>
-        <g id="store_lc_waikiki">
+        <g id="store_lc_waikiki" tabIndex={0} role="button" aria-label="Open store hours and details">
           <path
             id="Vector 41"
             d="M281 341L232.5 401L290 428.5V425L312 400.5V395.5L336.5 366L281 341Z"
@@ -64,7 +81,7 @@ const MallMap = ({ children, onStoreClick, ...props }: MallMapProps) => {
             stroke="black"
           />
         </g>
-        <g id="store_zara">
+        <g id="store_zara" tabIndex={0} role="button" aria-label="Open store hours and details">
           <path
             id="Vector 38"
             d="M464 648.5L404.5 722.5L464 752.5L523 770.5H645.5V675.5L618.5 691.5L593.5 696.5H543.5L500.5 681.5L464 648.5Z"
@@ -72,7 +89,7 @@ const MallMap = ({ children, onStoreClick, ...props }: MallMapProps) => {
             stroke="black"
           />
         </g>
-        <g id="store_buzz">
+        <g id="store_buzz" tabIndex={0} role="button" aria-label="Open store hours and details">
           <path
             id="Vector 37"
             d="M59 475L69.5 508L131 496L174 454L197 419.5L158.5 401L59 475Z"
@@ -80,7 +97,7 @@ const MallMap = ({ children, onStoreClick, ...props }: MallMapProps) => {
             stroke="black"
           />
         </g>
-        <g id="store_cinema_palace">
+        <g id="store_cinema_palace" tabIndex={0} role="button" aria-label="Open store hours and details">
           <path
             id="Vector 36"
             d="M104 620.5L69.5 508L130.5 496L174.5 454L209 469.5L233 437L400.5 517L340 606.5L354.5 615.5L315 668.5L233 629L224.5 637L162.5 610.5L104 620.5Z"
@@ -88,7 +105,7 @@ const MallMap = ({ children, onStoreClick, ...props }: MallMapProps) => {
             stroke="black"
           />
         </g>
-        <g id="store_pandora">
+        <g id="store_pandora" tabIndex={0} role="button" aria-label="Open store hours and details">
           <path
             id="Vector 27"
             d="M499 414.5L478 446L509.5 461L534 454H597.5L610 417.5L597.5 406H530L499 414.5Z"
@@ -96,7 +113,7 @@ const MallMap = ({ children, onStoreClick, ...props }: MallMapProps) => {
             stroke="black"
           />
         </g>
-        <g id="store_bershka">
+        <g id="store_bershka" tabIndex={0} role="button" aria-label="Open store hours and details">
           <path
             id="Vector 24"
             d="M830 597H744V737H830V597Z"
@@ -104,7 +121,7 @@ const MallMap = ({ children, onStoreClick, ...props }: MallMapProps) => {
             stroke="black"
           />
         </g>
-        <g id="store_swarovski">
+        <g id="store_swarovski" tabIndex={0} role="button" aria-label="Open store hours and details">
           <path
             id="Vector 26"
             d="M636 548L651.5 565L729 563.5L723.5 533L706 502L676.5 479L637 460L610.5 533.5L636 548Z"
@@ -112,7 +129,7 @@ const MallMap = ({ children, onStoreClick, ...props }: MallMapProps) => {
             stroke="black"
           />
         </g>
-        <g id="store_pull&#38;bear">
+        <g id="store_pull&#38;bear" tabIndex={0} role="button" aria-label="Open store hours and details">
           <path
             id="Vector 25"
             d="M658 615.5L651.5 634H656.5L658 638V736.5H743.5V596H658V615.5Z"
@@ -120,7 +137,7 @@ const MallMap = ({ children, onStoreClick, ...props }: MallMapProps) => {
             stroke="black"
           />
         </g>
-        <g id="store_benvenuti">
+        <g id="store_benvenuti" tabIndex={0} role="button" aria-label="Open store hours and details">
           <path
             id="Vector 22"
             d="M920.5 491H1020.5L1020 562.5H920.5V491Z"
@@ -128,7 +145,7 @@ const MallMap = ({ children, onStoreClick, ...props }: MallMapProps) => {
             stroke="black"
           />
         </g>
-        <g id="store_starbucks">
+        <g id="store_starbucks" tabIndex={0} role="button" aria-label="Open store hours and details">
           <path
             id="Vector 21"
             d="M710.5 401L734.5 415.5L783 358.5L752.5 340L685 317.5L664 377L676.5 391L710.5 401Z"
@@ -136,7 +153,7 @@ const MallMap = ({ children, onStoreClick, ...props }: MallMapProps) => {
             stroke="black"
           />
         </g>
-        <g id="store_jd">
+        <g id="store_jd" tabIndex={0} role="button" aria-label="Open store hours and details">
           <path
             id="Vector 19"
             d="M1178.5 596.5H1092V770.5H1178.5V596.5Z"
@@ -144,7 +161,7 @@ const MallMap = ({ children, onStoreClick, ...props }: MallMapProps) => {
             stroke="black"
           />
         </g>
-        <g id="store_primark">
+        <g id="store_primark" tabIndex={0} role="button" aria-label="Open store hours and details">
           <path
             id="Vector 20"
             d="M783 358.5L734.5 415.5L777 447L819 480.5L902.5 547.5V475L911 465.5L813.5 377L783 358.5Z"
@@ -152,7 +169,7 @@ const MallMap = ({ children, onStoreClick, ...props }: MallMapProps) => {
             stroke="black"
           />
         </g>
-        <g id="store_sinsay">
+        <g id="store_sinsay" tabIndex={0} role="button" aria-label="Open store hours and details">
           <path
             id="Vector 16"
             d="M1326.5 503H1243.5V569H1326.5V503Z"
@@ -160,7 +177,7 @@ const MallMap = ({ children, onStoreClick, ...props }: MallMapProps) => {
             stroke="black"
           />
         </g>
-        <g id="store_newYorker">
+        <g id="store_newYorker" tabIndex={0} role="button" aria-label="Open store hours and details">
           <path
             id="Vector 18"
             d="M916.5 770.5V596.5H1004V770.5H916.5Z"
@@ -168,7 +185,7 @@ const MallMap = ({ children, onStoreClick, ...props }: MallMapProps) => {
             stroke="black"
           />
         </g>
-        <g id="store_deichmann">
+        <g id="store_deichmann" tabIndex={0} role="button" aria-label="Open store hours and details">
           <path
             id="Vector 17"
             d="M1091.5 596.5H1004.5V770.5H1091.5V596.5Z"
@@ -176,7 +193,7 @@ const MallMap = ({ children, onStoreClick, ...props }: MallMapProps) => {
             stroke="black"
           />
         </g>
-        <g id="store_douglas">
+        <g id="store_douglas" tabIndex={0} role="button" aria-label="Open store hours and details">
           <path
             id="Vector 14"
             d="M1132.7 490.825V456.5H1205V562H1121.5V490.825H1132.7Z"
@@ -184,7 +201,7 @@ const MallMap = ({ children, onStoreClick, ...props }: MallMapProps) => {
             stroke="black"
           />
         </g>
-        <g id="store_orsay">
+        <g id="store_orsay" tabIndex={0} role="button" aria-label="Open store hours and details">
           <path
             id="Vector 15"
             d="M1020.5 491H1121L1120.5 562H1020.5V491Z"
@@ -192,7 +209,7 @@ const MallMap = ({ children, onStoreClick, ...props }: MallMapProps) => {
             stroke="black"
           />
         </g>
-        <g id="store_kfc">
+        <g id="store_kfc" tabIndex={0} role="button" aria-label="Open store hours and details">
           <path
             id="Vector 12"
             d="M1205 456V399H1132.5V456H1205Z"
@@ -200,7 +217,7 @@ const MallMap = ({ children, onStoreClick, ...props }: MallMapProps) => {
             stroke="black"
           />
         </g>
-        <g id="store_oysho">
+        <g id="store_oysho" tabIndex={0} role="button" aria-label="Open store hours and details">
           <path
             id="Vector 13"
             d="M1243.5 424V503H1326.5V456H1309.5V424H1243.5Z"
@@ -208,7 +225,7 @@ const MallMap = ({ children, onStoreClick, ...props }: MallMapProps) => {
             stroke="black"
           />
         </g>
-        <g id="store_optiblu">
+        <g id="store_optiblu" tabIndex={0} role="button" aria-label="Open store hours and details">
           <path
             id="Vector 11"
             d="M1205 360H1132.5V399H1205V360Z"
@@ -216,7 +233,7 @@ const MallMap = ({ children, onStoreClick, ...props }: MallMapProps) => {
             stroke="black"
           />
         </g>
-        <g id="store_animax">
+        <g id="store_animax" tabIndex={0} role="button" aria-label="Open store hours and details">
           <path
             id="Vector 6"
             d="M1323.5 80H1251V133.5H1323.5V80Z"
@@ -224,7 +241,7 @@ const MallMap = ({ children, onStoreClick, ...props }: MallMapProps) => {
             stroke="black"
           />
         </g>
-        <g id="store_magnolia">
+        <g id="store_magnolia" tabIndex={0} role="button" aria-label="Open store hours and details">
           <path
             id="Vector 9"
             d="M1326.5 300H1286V411H1326.5V300Z"
@@ -232,7 +249,7 @@ const MallMap = ({ children, onStoreClick, ...props }: MallMapProps) => {
             stroke="black"
           />
         </g>
-        <g id="store_magicTours">
+        <g id="store_magicTours" tabIndex={0} role="button" aria-label="Open store hours and details">
           <path
             id="Vector 10"
             d="M1285.5 300V411H1243.5V300H1285.5Z"
@@ -240,7 +257,7 @@ const MallMap = ({ children, onStoreClick, ...props }: MallMapProps) => {
             stroke="black"
           />
         </g>
-        <g id="store_cupio">
+        <g id="store_cupio" tabIndex={0} role="button" aria-label="Open store hours and details">
           <path
             id="Vector 23"
             d="M831 597H917L916.5 737H831V597Z"
@@ -248,7 +265,7 @@ const MallMap = ({ children, onStoreClick, ...props }: MallMapProps) => {
             stroke="black"
           />
         </g>
-        <g id="store_dm">
+        <g id="store_dm" tabIndex={0} role="button" aria-label="Open store hours and details">
           <path
             id="Vector 7"
             d="M1323 168.5H1243.5V281.5H1323V168.5Z"
@@ -256,7 +273,7 @@ const MallMap = ({ children, onStoreClick, ...props }: MallMapProps) => {
             stroke="black"
           />
         </g>
-        <g id="store_black_wolf">
+        <g id="store_black_wolf" tabIndex={0} role="button" aria-label="Open store hours and details">
           <path
             id="Vector 8"
             d="M1133 271H1233.5V222H1243V168H1151V172.5H1133V271Z"
@@ -264,7 +281,7 @@ const MallMap = ({ children, onStoreClick, ...props }: MallMapProps) => {
             stroke="black"
           />
         </g>
-        <g id="store_carturesti">
+        <g id="store_carturesti" tabIndex={0} role="button" aria-label="Open store hours and details">
           <path
             id="Vector 5"
             d="M1180.5 79.5H1133V128H1151V133.5H1250.5V55H1180.5V79.5Z"
@@ -272,7 +289,7 @@ const MallMap = ({ children, onStoreClick, ...props }: MallMapProps) => {
             stroke="black"
           />
         </g>
-        <g id="store_hervis">
+        <g id="store_hervis" tabIndex={0} role="button" aria-label="Open store hours and details">
           <path
             id="Vector"
             d="M1305.5 785V597H1196V785H1305.5Z"
@@ -280,15 +297,11 @@ const MallMap = ({ children, onStoreClick, ...props }: MallMapProps) => {
             stroke="black"
           />
         </g>
-        <g id="store_carrefour">
-          <path
-            id="Vector 2"
-            d="M1708.5 80H1356.5L1357.5 408H1708.5V80Z"
-            fill="url(#pattern30_17_41)"
-            stroke="black"
-          />
+        <g id="store_auchan" tabIndex={0} role="button" aria-label="Auchan - open store hours and details">
+          <path d="M1708.5 80H1356.5L1357.5 408H1708.5V80Z" fill="white" stroke="black" strokeWidth="1.5" />
+          <image href="/auchan-logo.png" x="1375" y="202" width="315" height="80" preserveAspectRatio="xMidYMid meet" />
         </g>
-        <g id="store_media_galaxy">
+        <g id="store_media_galaxy" tabIndex={0} role="button" aria-label="Open store hours and details">
           <path
             id="Vector 3"
             d="M1357.5 409V539H1456.5V785H1593V409H1357.5Z"
@@ -296,7 +309,7 @@ const MallMap = ({ children, onStoreClick, ...props }: MallMapProps) => {
             stroke="black"
           />
         </g>
-        <g id="store_c&#38;a">
+        <g id="store_c&#38;a" tabIndex={0} role="button" aria-label="Open store hours and details">
           <path
             id="Vector 4"
             d="M1357.5 596.5H1303.5V785H1455.5V539H1357.5V596.5Z"
@@ -304,7 +317,7 @@ const MallMap = ({ children, onStoreClick, ...props }: MallMapProps) => {
             stroke="black"
           />
         </g>
-        <g id="store_h&#38;m">
+        <g id="store_h&#38;m" tabIndex={0} role="button" aria-label="Open store hours and details">
           <path
             id="Vector 28"
             d="M478 446.5L441.5 500L522.5 539L544 530L572.5 526.5L597.5 454H534L509.5 461L478 446.5Z"
@@ -312,7 +325,7 @@ const MallMap = ({ children, onStoreClick, ...props }: MallMapProps) => {
             stroke="black"
           />
         </g>
-        <g id="store_nike">
+        <g id="store_nike" tabIndex={0} role="button" aria-label="Open store hours and details">
           <path
             id="Vector 29"
             d="M498.5 415.5L346.5 454.5L442 499.5L498.5 415.5Z"
@@ -320,7 +333,7 @@ const MallMap = ({ children, onStoreClick, ...props }: MallMapProps) => {
             stroke="black"
           />
         </g>
-        <g id="store_arena">
+        <g id="store_arena" tabIndex={0} role="button" aria-label="Open store hours and details">
           <path
             id="Vector 30"
             d="M547 373L484.5 383L458 313L524 304.5L584.5 300.5L646.5 309.5L628 369L619.5 377H611L578.5 373H547Z"
@@ -328,7 +341,7 @@ const MallMap = ({ children, onStoreClick, ...props }: MallMapProps) => {
             stroke="black"
           />
         </g>
-        <g id="store_raiffeisen">
+        <g id="store_raiffeisen" tabIndex={0} role="button" aria-label="Open store hours and details">
           <path
             id="Vector 33"
             d="M82 315L64.5 321L138.5 356L165.5 321L168.5 306L165.5 293L153.5 280.5L141.5 272.5L125.5 269L112 272.5L92 280.5L82 293V315Z"
@@ -336,7 +349,7 @@ const MallMap = ({ children, onStoreClick, ...props }: MallMapProps) => {
             stroke="black"
           />
         </g>
-        <g id="store_pepco">
+        <g id="store_pepco" tabIndex={0} role="button" aria-label="Open store hours and details">
           <path
             id="Vector 34"
             d="M281 341L232.5 401L138.5 356L165.5 321L168.5 306L165.5 293H174L281 341Z"
@@ -344,7 +357,7 @@ const MallMap = ({ children, onStoreClick, ...props }: MallMapProps) => {
             stroke="black"
           />
         </g>
-        <g id="store_stradivarius">
+        <g id="store_stradivarius" tabIndex={0} role="button" aria-label="Open store hours and details">
           <path
             id="Vector 35"
             d="M315.5 668.5L397 707.5L454 624L484.5 599.5V577L495 561.5L400.5 517L340 606.5L354.5 615.5L315.5 668.5Z"
@@ -352,7 +365,7 @@ const MallMap = ({ children, onStoreClick, ...props }: MallMapProps) => {
             stroke="black"
           />
         </g>
-        <g id="store_digi">
+        <g id="store_digi" tabIndex={0} role="button" aria-label="Open store hours and details">
           <path
             id="Vector 31"
             d="M649 425L636.5 460L676.5 479L684 485L715.5 446.5L664 418L649 425Z"
@@ -360,7 +373,7 @@ const MallMap = ({ children, onStoreClick, ...props }: MallMapProps) => {
             stroke="black"
           />
         </g>
-        <g id="store_bt">
+        <g id="store_bt" tabIndex={0} role="button" aria-label="Open store hours and details">
           <path
             id="Vector 32"
             d="M723.5 533L729 563.5L862 561.5L715.5 446.5L684 485L706 502L723.5 533Z"
@@ -368,13 +381,18 @@ const MallMap = ({ children, onStoreClick, ...props }: MallMapProps) => {
             stroke="black"
           />
         </g>
-        <g id="store_puma">
+        <g id="store_puma" tabIndex={0} role="button" aria-label="Open store hours and details">
           <path
             id="Vector 39"
             d="M328.5 401L316.5 422.5L484.5 383L457.5 313L422.5 321.5L405 326.5L411.5 348L360.5 361.5L328.5 401Z"
             fill="url(#pattern41_17_41)"
             stroke="black"
           />
+        </g>
+        <g id="store_info_center" transform="translate(-2.7 0.4)" tabIndex={0} role="button" aria-label="Info Center - opening hours and winter events">
+          <circle cx="578" cy="601" r="10" fill="#8B5E3C" stroke="#5D3B25" strokeWidth="1.5" />
+          <circle cx="578" cy="594" r="1.2" fill="white" />
+          <text x="578" y="605" textAnchor="middle" fill="white" fontFamily="Arial, sans-serif" fontSize="12" fontWeight="700">ı</text>
         </g>
       </g>
       <defs>

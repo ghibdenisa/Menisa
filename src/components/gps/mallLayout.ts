@@ -76,7 +76,7 @@ export const corridorPoints: Record<string, Point> = {
   eastMiddleRight: [1342, 417.5],
   magnoliaHall: [1342, 355.5],
   eastUpperRight: [1342, 291.5],
-  carrefourHall: [1342, 244],
+  auchanHall: [1342, 244],
   dmHall: [1342, 225],
   eastTopTurn: [1342, 150],
   animaxHall: [1287.25, 150],
@@ -161,8 +161,8 @@ export const corridors: [from: string, to: string][] = [
   ['mediaGalaxyHall', 'eastMiddleRight'],
   ['eastMiddleRight', 'magnoliaHall'],
   ['magnoliaHall', 'eastUpperRight'],
-  ['eastUpperRight', 'carrefourHall'],
-  ['carrefourHall', 'dmHall'],
+  ['eastUpperRight', 'auchanHall'],
+  ['auchanHall', 'dmHall'],
   ['dmHall', 'eastTopTurn'],
   ['eastTopTurn', 'animaxHall'],
   ['animaxHall', 'carturestiHall'],
@@ -173,6 +173,7 @@ export const corridors: [from: string, to: string][] = [
 
 // pozitia usii la fiecare magazin si punctul de pe hol care se leaga de intrarea magazinului
 export const stores: Store[] = [
+  { id: 'store_info_center', name: 'Info Center', entrance: [575.3, 611.4], corridor: 'westZara' },
   { id: 'store_arena', name: 'Arena', entrance: [550, 373], corridor: 'westArena' },
   { id: 'store_bershka', name: 'Bershka', entrance: [760, 597], corridor: 'westBershka' },
   { id: 'store_bt', name: 'Banca Transilvania', entrance: [807, 562.32], corridor: 'westBT' },
@@ -210,7 +211,7 @@ export const stores: Store[] = [
   { id: 'store_magicTours', name: 'Magic Tours', entrance: [1243.5, 355.5], corridor: 'magicToursHall' },
   { id: 'store_media_galaxy', name: 'Media Galaxy', entrance: [1357.5, 474], corridor: 'mediaGalaxyHall' },
   { id: 'store_magnolia', name: 'Magnolia', entrance: [1326.5, 355.5], corridor: 'magnoliaHall' },
-  { id: 'store_carrefour', name: 'Carrefour', entrance: [1357, 244], corridor: 'carrefourHall' },
+  { id: 'store_auchan', name: 'Auchan', entrance: [1357, 244], corridor: 'auchanHall' },
   { id: 'store_dm', name: 'dm', entrance: [1323, 225], corridor: 'dmHall' },
   { id: 'store_animax', name: 'Animax', entrance: [1287.25, 133.5], corridor: 'animaxHall' },
   { id: 'store_carturesti', name: 'Cărturești', entrance: [1200.75, 133.5], corridor: 'carturestiHall' },

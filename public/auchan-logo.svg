@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="150" viewBox="0 0 420 150" fill="none">
+  <path d="M14 132 66 20h42l48 112h-43l-8-22H61l-9 22H14Zm60-53h19L84 52 74 79Z" fill="#E30613"/>
+  <path d="M22 96c26-3 43-16 58-38 17-25 43-38 75-33-20 6-30 17-34 28 20-10 42-9 58 2-23-3-41 8-53 28-14 23-38 33-67 31 16-7 25-17 27-29-19 13-39 17-64 11Z" fill="#00A85A"/>
+  <circle cx="145" cy="51" r="5" fill="white"/>
+  <text x="151" y="126" fill="#E30613" font-family="Arial, Helvetica, sans-serif" font-size="104" font-weight="700" letter-spacing="-8">auchan</text>
+</svg>

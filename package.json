@@ -1,15 +1,17 @@
-{
+﻿{
   "name": "menisa",
   "private": true,
   "version": "0.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite --open",
+    "start:api": "node server/index.js",
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview"
   },
   "dependencies": {
+    "nodemailer": "^7.0.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

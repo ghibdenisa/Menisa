@@ -36,11 +36,11 @@ const Home = ({ email, onLogout }: { email: string; onLogout: () => void }) => {
   let status = ''
   if (directions) {
     if (start === destination) {
-      status = 'Esti deja la destinatie!'
+      status = 'You’re already at your destination!'
     } else if (route) {
-      status = `Traseu de la ${directions.from} la ${directions.to}.`
+      status = `Route from ${directions.from} to ${directions.to}.`
     } else {
-      status = 'Nu exista o ruta intre magazinele selectate'
+      status = 'No route was found between the selected stores.'
     }
   }
 
@@ -58,21 +58,21 @@ const Home = ({ email, onLogout }: { email: string; onLogout: () => void }) => {
         <span>Hover over a shop for hours. Click any shop for offers and seasonal collections.</span>
         <span>Information checked {checkedDate}.</span>
       </div>
-      <section className="menisa" aria-label="Navigare în mall">
+      <section className="menisa" aria-label="Mall navigation">
         <div>
           <div className="menisa-fields">
             <label>
-              Langa ce magazin esti?
+              Which store are you near?
               <select value={start} onChange={event => setStart(event.target.value)}>
-                <option value="">Alege plecarea</option>
+                <option value="">Choose a starting point</option>
                 {storeOptions}
               </select>
             </label>
 
             <label>
-              Unde vrei sa ajungi?
+              Where would you like to go?
               <select value={destination} onChange={event => setDestination(event.target.value)}>
-                <option value="">Alege destinatia</option>
+                <option value="">Choose a destination</option>
                 {storeOptions}
               </select>
             </label>
@@ -80,7 +80,7 @@ const Home = ({ email, onLogout }: { email: string; onLogout: () => void }) => {
 
           <p className="menisa-status" role="status">{status}</p>
           <p className="menisa-hint">
-            Gliseaza pe harta sau întoarce telefonul ca să vezi planul întreg.
+            Swipe across the map or rotate your phone to see the full floor plan.
           </p>
         </div>
 
@@ -96,7 +96,7 @@ const Home = ({ email, onLogout }: { email: string; onLogout: () => void }) => {
             currentTarget.style.setProperty('--tooltip-shift-y', inSus ? '-100%' : '0%')
           }}
         >
-          <div className="menisa-map" role="region" aria-label="Harta parterului" tabIndex={0}>
+          <div className="menisa-map" role="region" aria-label="Ground floor map" tabIndex={0}>
             <MallMap preserveAspectRatio="xMinYMin meet" onStoreHover={setHoveredStoreId} onStoreClick={id => {
               setDestination(id)
               setSelectedStoreId(id)
