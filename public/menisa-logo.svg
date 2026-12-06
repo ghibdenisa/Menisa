@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="72" viewBox="0 0 280 72" fill="none">
+  <path d="M34 4C18 4 6 16 6 32c0 20 28 36 28 36s28-16 28-36C62 16 50 4 34 4Z" fill="#4A8BDF"/>
+  <circle cx="34" cy="31" r="18" fill="#EFFAFD"/>
+  <text x="78" y="42" fill="#A0006D" font-family="Arial, sans-serif" font-size="31" font-weight="700" letter-spacing="-1">Menisa</text>
+  <text x="80" y="59" fill="#4A8BDF" font-family="Arial, sans-serif" font-size="9.5" font-weight="700" letter-spacing="2.25">MALL DIRECTORY</text>
+</svg>
