@@ -1,0 +1,58 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Pagină-1" id="RGoMSVeOJIkxUilGwpDz">
+    <mxGraphModel dx="2146" dy="1098" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="P-o7QnmlHgmuB9Vx1OmA-1" parent="1" style="html=1;fontFamily=Helvetica;whiteSpace=wrap;shape=folder;tabWidth=75;tabHeight=18;spacingTop=14;fontSize=15;" value="&lt;b&gt;src&lt;/b&gt;&lt;br&gt;&lt;br&gt;App.tsx" vertex="1">
+          <mxGeometry height="118" width="265" x="720" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="P-o7QnmlHgmuB9Vx1OmA-2" parent="1" style="html=1;fontFamily=Helvetica;whiteSpace=wrap;shape=folder;tabWidth=75;tabHeight=18;spacingTop=14;fontSize=15;" value="&lt;b&gt;src/components&lt;/b&gt;&lt;br&gt;&lt;br&gt;Home.tsx, MallMap.tsx" vertex="1">
+          <mxGeometry height="118" width="265" x="495" y="385" as="geometry" />
+        </mxCell>
+        <mxCell id="P-o7QnmlHgmuB9Vx1OmA-3" parent="1" style="html=1;fontFamily=Helvetica;whiteSpace=wrap;shape=folder;tabWidth=75;tabHeight=18;spacingTop=14;fontSize=15;" value="&lt;b&gt;src/services&lt;/b&gt;&lt;br&gt;&lt;br&gt;accountApi.ts" vertex="1">
+          <mxGeometry height="118" width="265" x="1025" y="385" as="geometry" />
+        </mxCell>
+        <mxCell id="P-o7QnmlHgmuB9Vx1OmA-4" parent="1" style="html=1;fontFamily=Helvetica;whiteSpace=wrap;shape=folder;tabWidth=75;tabHeight=18;spacingTop=14;fontSize=15;" value="&lt;b&gt;src/components/stores&lt;/b&gt;&lt;br&gt;&lt;br&gt;StoreDetails.tsx" vertex="1">
+          <mxGeometry height="118" width="265" x="375" y="605" as="geometry" />
+        </mxCell>
+        <mxCell id="P-o7QnmlHgmuB9Vx1OmA-5" parent="1" style="html=1;fontFamily=Helvetica;whiteSpace=wrap;shape=folder;tabWidth=75;tabHeight=18;spacingTop=14;fontSize=15;" value="&lt;b&gt;src/components/gps&lt;/b&gt;&lt;br&gt;&lt;br&gt;mallNavigation.ts, findRoute.ts&lt;br&gt;navigationGraph.ts, mallLayout.ts" vertex="1">
+          <mxGeometry height="118" width="265" x="695" y="605" as="geometry" />
+        </mxCell>
+        <mxCell id="P-o7QnmlHgmuB9Vx1OmA-6" parent="1" style="html=1;fontFamily=Helvetica;whiteSpace=wrap;shape=folder;tabWidth=75;tabHeight=18;spacingTop=14;fontSize=15;" value="&lt;b&gt;server&lt;/b&gt;&lt;br&gt;&lt;br&gt;index.js" vertex="1">
+          <mxGeometry height="118" width="265" x="1025" y="605" as="geometry" />
+        </mxCell>
+        <mxCell id="P-o7QnmlHgmuB9Vx1OmA-7" parent="1" style="html=1;fontFamily=Helvetica;whiteSpace=wrap;shape=folder;tabWidth=75;tabHeight=18;spacingTop=14;fontSize=15;" value="&lt;b&gt;src/data&lt;/b&gt;&lt;br&gt;&lt;br&gt;stores.ts, showcases.ts&lt;br&gt;bankExchangeRates.ts" vertex="1">
+          <mxGeometry height="118" width="265" x="370" y="815" as="geometry" />
+        </mxCell>
+        <mxCell id="P-o7QnmlHgmuB9Vx1OmA-8" parent="1" style="html=1;fontFamily=Helvetica;whiteSpace=wrap;shape=cylinder;boundedLbl=1;backgroundOutline=1;fontSize=15;" value="&lt;b&gt;accounts.sqlite&lt;/b&gt;" vertex="1">
+          <mxGeometry height="75" width="180" x="1065" y="810" as="geometry" />
+        </mxCell>
+        <mxCell id="P-o7QnmlHgmuB9Vx1OmA-9" edge="1" parent="1" source="P-o7QnmlHgmuB9Vx1OmA-1" style="html=1;strokeColor=#405367;fontSize=13;labelBackgroundColor=#ffffff;dashed=1;endArrow=open;endFill=0;" target="P-o7QnmlHgmuB9Vx1OmA-2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="P-o7QnmlHgmuB9Vx1OmA-10" edge="1" parent="1" source="P-o7QnmlHgmuB9Vx1OmA-1" style="html=1;strokeColor=#405367;fontSize=13;labelBackgroundColor=#ffffff;dashed=1;endArrow=open;endFill=0;" target="P-o7QnmlHgmuB9Vx1OmA-3" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="P-o7QnmlHgmuB9Vx1OmA-11" edge="1" parent="1" source="P-o7QnmlHgmuB9Vx1OmA-2" style="html=1;strokeColor=#405367;fontSize=13;labelBackgroundColor=#ffffff;dashed=1;endArrow=open;endFill=0;" target="P-o7QnmlHgmuB9Vx1OmA-4" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="P-o7QnmlHgmuB9Vx1OmA-12" edge="1" parent="1" source="P-o7QnmlHgmuB9Vx1OmA-2" style="html=1;strokeColor=#405367;fontSize=13;labelBackgroundColor=#ffffff;dashed=1;endArrow=open;endFill=0;" target="P-o7QnmlHgmuB9Vx1OmA-5" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="P-o7QnmlHgmuB9Vx1OmA-13" edge="1" parent="1" source="P-o7QnmlHgmuB9Vx1OmA-4" style="html=1;strokeColor=#405367;fontSize=13;labelBackgroundColor=#ffffff;dashed=1;endArrow=open;endFill=0;" target="P-o7QnmlHgmuB9Vx1OmA-7" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="P-o7QnmlHgmuB9Vx1OmA-14" edge="1" parent="1" source="P-o7QnmlHgmuB9Vx1OmA-2" style="html=1;strokeColor=#405367;fontSize=13;labelBackgroundColor=#ffffff;dashed=1;endArrow=open;endFill=0;edgeStyle=orthogonalEdgeStyle;exitX=0;exitY=0.5;entryX=0;entryY=0.5;jettySize=60;" target="P-o7QnmlHgmuB9Vx1OmA-7" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="P-o7QnmlHgmuB9Vx1OmA-15" edge="1" parent="1" source="P-o7QnmlHgmuB9Vx1OmA-3" style="html=1;strokeColor=#405367;fontSize=13;labelBackgroundColor=#ffffff;dashed=1;endArrow=open;endFill=0;" target="P-o7QnmlHgmuB9Vx1OmA-6" value="HTTP /api">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="P-o7QnmlHgmuB9Vx1OmA-16" edge="1" parent="1" source="P-o7QnmlHgmuB9Vx1OmA-6" style="html=1;strokeColor=#405367;fontSize=13;labelBackgroundColor=#ffffff;dashed=1;endArrow=open;endFill=0;" target="P-o7QnmlHgmuB9Vx1OmA-8" value="citire / scriere">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

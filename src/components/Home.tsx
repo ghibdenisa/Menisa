@@ -3,12 +3,11 @@ import MallMap from './MallMap.tsx'
 import { mallNavigation } from './gps/mallNavigation'
 import { checkedDate, mallHours, stores } from '../data/stores'
 import StoreDetails from './stores/StoreDetails'
+import StoreSelect from './StoreSelect'
 import './Home.css'
 
-//ordonare alfabetica a magazinelor pentru partea de gps
-const storeOptions = [...mallNavigation.stores]
+const sortedStores = [...mallNavigation.stores]
   .sort((a, b) => a.name.localeCompare(b.name, 'ro'))
-  .map(({ id, name }) => <option key={id} value={id}>{name}</option>)
 
 const Home = ({ email, onLogout }: { email: string; onLogout: () => void }) => {
   const [hoveredStoreId, setHoveredStoreId] = useState<string | null>(null)
@@ -31,7 +30,7 @@ const Home = ({ email, onLogout }: { email: string; onLogout: () => void }) => {
   const route = directions?.route
   const startPoint = route?.[0]
   const endPoint = route?.[route.length - 1]
-  const routePoints = route?.map(([x, y]) => `${x},${y}`).join(' ') //trasnformare magazine selectate in ["entrance_mag1, corridor_mag1", "entrance_mag2, corridor_mag2"]
+  const routePoints = route?.map(([x, y]) => `${x},${y}`).join(' ') //transformare magazine selectate in ["entrance_mag1, corridor_mag1", "entrance_mag2, corridor_mag2"]
 
   let status = ''
   if (directions) {
@@ -61,21 +60,21 @@ const Home = ({ email, onLogout }: { email: string; onLogout: () => void }) => {
       <section className="menisa" aria-label="Mall navigation">
         <div>
           <div className="menisa-fields">
-            <label>
-              Which store are you near?
-              <select value={start} onChange={event => setStart(event.target.value)}>
-                <option value="">Choose a starting point</option>
-                {storeOptions}
-              </select>
-            </label>
+            <StoreSelect
+              label="Which store are you near?"
+              placeholder="Choose a starting point"
+              stores={sortedStores}
+              value={start}
+              onChange={setStart}
+            />
 
-            <label>
-              Where would you like to go?
-              <select value={destination} onChange={event => setDestination(event.target.value)}>
-                <option value="">Choose a destination</option>
-                {storeOptions}
-              </select>
-            </label>
+            <StoreSelect
+              label="Where would you like to go?"
+              placeholder="Choose a destination"
+              stores={sortedStores}
+              value={destination}
+              onChange={setDestination}
+            />
           </div>
 
           <p className="menisa-status" role="status">{status}</p>

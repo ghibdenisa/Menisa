@@ -1,0 +1,70 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="XJtCgZcc-fNndb-I8LFo" name="Pagină-1">
+    <mxGraphModel dx="2861" dy="1464" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="Qerzkn7pkNi2nFtiSWMo-1" parent="1" style="html=1;fontFamily=Helvetica;whiteSpace=wrap;shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;fontSize=15;" value="Vizitator" vertex="1">
+          <mxGeometry height="94" width="54" x="320" y="385" as="geometry" />
+        </mxCell>
+        <mxCell id="Qerzkn7pkNi2nFtiSWMo-2" parent="1" style="html=1;fontFamily=Helvetica;whiteSpace=wrap;shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;fontSize=15;" value="Utilizator&lt;br&gt;autentificat" vertex="1">
+          <mxGeometry height="94" width="54" x="1212" y="475" as="geometry" />
+        </mxCell>
+        <mxCell id="Qerzkn7pkNi2nFtiSWMo-3" parent="1" style="html=1;fontFamily=Helvetica;whiteSpace=wrap;ellipse;fontSize=15;" value="Creare cont" vertex="1">
+          <mxGeometry height="64" width="240" x="516" y="297" as="geometry" />
+        </mxCell>
+        <mxCell id="Qerzkn7pkNi2nFtiSWMo-4" edge="1" parent="1" source="Qerzkn7pkNi2nFtiSWMo-1" style="html=1;fontSize=13;labelBackgroundColor=#ffffff;endArrow=none;" target="Qerzkn7pkNi2nFtiSWMo-3" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Qerzkn7pkNi2nFtiSWMo-5" parent="1" style="html=1;fontFamily=Helvetica;whiteSpace=wrap;ellipse;fontSize=15;" value="Confirmare adresa de e-mail" vertex="1">
+          <mxGeometry height="64" width="240" x="516" y="407" as="geometry" />
+        </mxCell>
+        <mxCell id="Qerzkn7pkNi2nFtiSWMo-6" edge="1" parent="1" source="Qerzkn7pkNi2nFtiSWMo-1" style="html=1;fontSize=13;labelBackgroundColor=#ffffff;endArrow=none;" target="Qerzkn7pkNi2nFtiSWMo-5" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Qerzkn7pkNi2nFtiSWMo-7" parent="1" style="html=1;fontFamily=Helvetica;whiteSpace=wrap;ellipse;fontSize=15;" value="Autentificare" vertex="1">
+          <mxGeometry height="64" width="240" x="516" y="517" as="geometry" />
+        </mxCell>
+        <mxCell id="Qerzkn7pkNi2nFtiSWMo-8" edge="1" parent="1" source="Qerzkn7pkNi2nFtiSWMo-1" style="html=1;fontSize=13;labelBackgroundColor=#ffffff;endArrow=none;" target="Qerzkn7pkNi2nFtiSWMo-7" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Qerzkn7pkNi2nFtiSWMo-9" parent="1" style="html=1;fontFamily=Helvetica;whiteSpace=wrap;ellipse;fontSize=15;" value="Consultare harta" vertex="1">
+          <mxGeometry height="64" width="240" x="838" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="Qerzkn7pkNi2nFtiSWMo-10" edge="1" parent="1" source="Qerzkn7pkNi2nFtiSWMo-2" style="html=1;fontSize=13;labelBackgroundColor=#ffffff;endArrow=none;" target="Qerzkn7pkNi2nFtiSWMo-9" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Qerzkn7pkNi2nFtiSWMo-11" parent="1" style="html=1;fontFamily=Helvetica;whiteSpace=wrap;ellipse;fontSize=15;" value="Gasire traseu intre magazine" vertex="1">
+          <mxGeometry height="64" width="240" x="838" y="350" as="geometry" />
+        </mxCell>
+        <mxCell id="Qerzkn7pkNi2nFtiSWMo-12" edge="1" parent="1" source="Qerzkn7pkNi2nFtiSWMo-2" style="html=1;fontSize=13;labelBackgroundColor=#ffffff;endArrow=none;" target="Qerzkn7pkNi2nFtiSWMo-11" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Qerzkn7pkNi2nFtiSWMo-13" parent="1" style="html=1;fontFamily=Helvetica;whiteSpace=wrap;ellipse;fontSize=15;" value="Consultare program magazin" vertex="1">
+          <mxGeometry height="64" width="240" x="838" y="450" as="geometry" />
+        </mxCell>
+        <mxCell id="Qerzkn7pkNi2nFtiSWMo-14" edge="1" parent="1" source="Qerzkn7pkNi2nFtiSWMo-2" style="html=1;fontSize=13;labelBackgroundColor=#ffffff;endArrow=none;" target="Qerzkn7pkNi2nFtiSWMo-13" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Qerzkn7pkNi2nFtiSWMo-15" parent="1" style="html=1;fontFamily=Helvetica;whiteSpace=wrap;ellipse;fontSize=15;" value="Consultare oferte si colectii" vertex="1">
+          <mxGeometry height="64" width="240" x="838" y="550" as="geometry" />
+        </mxCell>
+        <mxCell id="Qerzkn7pkNi2nFtiSWMo-16" edge="1" parent="1" source="Qerzkn7pkNi2nFtiSWMo-2" style="html=1;fontSize=13;labelBackgroundColor=#ffffff;endArrow=none;" target="Qerzkn7pkNi2nFtiSWMo-15" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Qerzkn7pkNi2nFtiSWMo-17" parent="1" style="html=1;fontFamily=Helvetica;whiteSpace=wrap;ellipse;fontSize=15;" value="Consultare evenimente" vertex="1">
+          <mxGeometry height="64" width="240" x="838" y="650" as="geometry" />
+        </mxCell>
+        <mxCell id="Qerzkn7pkNi2nFtiSWMo-18" edge="1" parent="1" source="Qerzkn7pkNi2nFtiSWMo-2" style="html=1;fontSize=13;labelBackgroundColor=#ffffff;endArrow=none;" target="Qerzkn7pkNi2nFtiSWMo-17" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Qerzkn7pkNi2nFtiSWMo-19" parent="1" style="html=1;fontFamily=Helvetica;whiteSpace=wrap;ellipse;fontSize=15;" value="Deconectare" vertex="1">
+          <mxGeometry height="64" width="240" x="838" y="750" as="geometry" />
+        </mxCell>
+        <mxCell id="Qerzkn7pkNi2nFtiSWMo-20" edge="1" parent="1" source="Qerzkn7pkNi2nFtiSWMo-2" style="html=1;fontSize=13;labelBackgroundColor=#ffffff;endArrow=none;" target="Qerzkn7pkNi2nFtiSWMo-19" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

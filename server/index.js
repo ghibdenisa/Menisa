@@ -89,6 +89,7 @@ export function startApi() {
   const server = createServer(async (request, response) => {
     const url = new URL(request.url || '/', `http://${request.headers.host || 'localhost'}`)
     try {
+      //creare cond si apelare sendConfirm
       if (request.method === 'POST' && url.pathname === '/api/register') {
         const { email: rawEmail, password } = await readBody(request)
         const email = String(rawEmail || '').trim().toLowerCase()
@@ -120,6 +121,7 @@ export function startApi() {
         return response.end()
       }
 
+      //apelare checkPassword si creeaza sesiune
       if (request.method === 'POST' && url.pathname === '/api/login') {
         const { email: rawEmail, password } = await readBody(request)
         const email = String(rawEmail || '').trim().toLowerCase()
@@ -140,6 +142,7 @@ export function startApi() {
         return session ? json(response, 200, { email: session.email }) : json(response, 401, { error: 'Not signed in.' })
       }
 
+      //sterge sesiunea din Map si expira cookie-ul
       if (request.method === 'POST' && url.pathname === '/api/logout') {
         sessions.delete(cookies(request)[cookieName])
         return json(response, 200, { message: 'Signed out.' }, {
