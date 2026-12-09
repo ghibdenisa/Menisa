@@ -1,49 +1,44 @@
-# Menisa Mall Directory
+# Menisa
 
-A React and Vite mall directory with account registration, email confirmation, and a mall floor map.
+Menisa te ajuta sa te orientezi intr-un mall, sa vezi ofertele, colectiile actuale ale magazinelor, produsele de top la fiecare magazin si evenimentele speciale care urmeaza sa se intampla in incinta mallului. In plus poti alege magazinul de langa tine si magazinul unde vrei sa ajungi, iar aplicatia iti arata pe harta cel mai scurt drum, pentru momentele in care vrei sa petreci cat mai putin timp in mall.
 
-## Run locally
+Proiect realizat de Cedica Melisa si Ghib Denisa.
 
-Use Node.js 22.13 or newer. In PowerShell, from this folder:
+## Ce poti face
 
-```powershell
-npm.cmd install
-npm.cmd run dev
+- Iti faci cont cu adresa de e-mail si primesti un link de confirmare
+- Alegi punctul de plecare si destinatia si vezi traseul pe harta
+- Treci cu mouse-ul peste un magazin ca sa vezi programul
+- Dai click pe un magazin ca sa vezi ofertele si colectiile sau evenimentele viitoare care vor avea loc in mall
+
+## Tehnologii
+
+React, TypeScript, Vite, Node.js, SQLite
+
+## Cum il rulezi
+
+Ai nevoie de Node.js 22.13 sau mai nou, iar in terminal rulezi urmatoarele comenzi:
+
+```
+npm install
+npm run dev
 ```
 
-The account API creates `data/accounts.sqlite` automatically. New accounts require an email confirmation link before they can sign in.
+## Arhitectura
 
-## Configure confirmation email
+Aplicatia este organizata pe straturi, care separa interfata de logica aplicatiei si de date:
 
-The API sends confirmation messages using SMTP. Create a private `.env` from the example:
+- **Interfata:** React si TypeScript. Harta parterului este desenata in Figma si exportata ca SVG, iar fiecare magazin are un ID folosit la afisarea detaliilor
+- **Logica de navigare:** graful mallului si algoritmul de cautare a drumului (`src/components/gps/`)
+- **Date:** magazinele, programul si ofertele (`src/data/`)
+- **Server:** Node.js cu SQLite, pentru conturi, confirmare prin e-mail si autentificare (`server/`)
 
-```powershell
-Copy-Item server/.env.example server/.env
-```
+## Design patternuri
 
-For Gmail, use these settings in `.env`:
+- **Builder:** `GraphBuilder` construieste graful pas cu pas (intrarile magazinelor, punctele de pe coridoare, legaturile dintre ele)
+- **Facade:** interfata cere traseul cu un singur apel, `getDirections`, fara sa stie cum este construit graful
+- **Strategy:** algoritmul de cautare (`RouteStrategy`) este dat separat, acum Dijkstra, si poate fi inlocuit usor, de exemplu cu A*
 
-```env
-SMTP_HOST=smtp.gmail.com
-SMTP_PORT=465
-SMTP_USER=youraddress@gmail.com
-SMTP_PASSWORD=your-16-character-google-app-password
-EMAIL_FROM="Menisa <youraddress@gmail.com>"
-APP_URL=http://localhost:5173
-```
+## Documentatie
 
-Replace `youraddress@gmail.com` with your Gmail address. Google requires 2-Step Verification before you can create an App Password. Create one from your Google Account's App Passwords page and put that code in `SMTP_PASSWORD`; do not use your usual Gmail password. Google explains this requirement in [Gmail Help](https://support.google.com/mail/answer/185833?hl=en).
-
-Save `.env` in the `server/` folder, then restart `npm.cmd run dev`. Register with an email address you can access and check its Inbox and Spam folders for the confirmation message. Keep `.env` private and never commit it. `APP_URL` must match the browser address where the frontend runs (default: `http://localhost:5173`).
-
-If SMTP is missing or delivery fails, registration displays an error and does not create an account. Confirmation links are never shown on the site.
-
-## Shop hours and offers
-
-Store names, verified offers, and holiday notes are a research snapshot checked on 3 December 2026 in `src/data/stores.ts`. Hover over a map region to see the mall's published daily hours (10:00–22:00); a tenant may publish different hours. Select a region to open its details and source links. Offers and stock can change, so the linked retailer terms take precedence.
-
-Some labels in the supplied floor-plan SVG do not match Iulius Mall Cluj's current official directory. Those entries are marked in their details; the underlying map artwork has not been redrawn.
-
-## Indoor navigation
-
-After signing in, choose a starting shop and a destination. Clicking a shop also sets the destination and opens its details. Close the details to see the route. The floor plan and GPS controls live in `src/components/`, the Dijkstra graph in `src/components/gps/`, and store listings in `src/data/`.
+Documentatia proiectului si diagramele sunt in folderul `docs/`
